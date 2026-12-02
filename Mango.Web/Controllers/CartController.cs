@@ -107,17 +107,17 @@ namespace Mango.Web.Controllers
 
 
         [HttpPost]
-        //public async Task<IActionResult> EmailCart()
-        //{
-        //    CartDto cart = await LoadCartByLoggedInUser();
-        //    cart.Email = User.Claims.Where(u => u.Type == "name").FirstOrDefault()?.Value;
-        //    ResponseDto? responseDto = await _cartService.EmailCartRequestAsync(cart);
-        //    if (responseDto != null && responseDto.IsSuccess)
-        //    {
-        //        TempData["success"] = "Email will be processed and sent shortly.";
-        //    }
-        //    return RedirectToAction(nameof(CartIndex));
-        //}
+        public async Task<IActionResult> EmailCart()
+        {
+            CartDto cart = await LoadCartByLoggedInUser();
+            cart.Email = User.Claims.Where(u => u.Type == "name").FirstOrDefault()?.Value;
+            ResponseDto? responseDto = await _cartService.EmailCartRequestAsync(cart);
+            if (responseDto != null && responseDto.IsSuccess)
+            {
+                TempData["success"] = "Email will be processed and sent shortly.";
+            }
+            return RedirectToAction(nameof(CartIndex));
+        }
 
 
         private async Task<CartDto> LoadCartByLoggedInUser()

@@ -1,19 +1,15 @@
-//using Mango.MessageBus;
+using Mango.MessageBus;
 using Mango.Services.Shared.Extensions;
 using Mango.ShoppingCart.Models;
 using Mango.ShoppingCart.Models.Dto;
 using Mango.ShoppingCart.Service;
 using Mango.ShoppingCart.Service.IService;
 using Mango.ShoppingCartAPI.Data;
-//using Mango.ShoppingCartAPI.Models;
-//using Mango.ShoppingCartAPI.Models.Dto;
-//using Mango.ShoppingCartAPI.Service;
-//using Mango.ShoppingCartAPI.Service.IService;
 using Microsoft.EntityFrameworkCore;
-//using Microsoft.IdentityModel.Tokens;
+using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
-//using System.Reflection.PortableExecutable;
-//using System.Text;
+using System.Reflection.PortableExecutable;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -31,7 +27,7 @@ builder.Services.AddAutoMapper(o =>
     o.CreateMap<CartDetails, CartDetailsDto>().ReverseMap();
 });
 builder.Services.AddScoped<IProductService, ProductService>();
-//builder.Services.AddScoped<IMessageBus, MessageBus>();
+builder.Services.AddScoped<IMessageBus, MessageBus>();
 builder.Services.AddScoped<ICouponService, CouponService>();
 
 builder.Services.AddHttpClient("Product",

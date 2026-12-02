@@ -1,4 +1,5 @@
-﻿using Mango.Services.AuthAPI.Models;
+﻿using Mango.MessageBus;
+using Mango.Services.AuthAPI.Models;
 using Mango.Services.AuthAPI.Service.IService;
 using Mango.Services.Shared.Models;
 using Microsoft.AspNetCore.Identity;
@@ -17,12 +18,18 @@ namespace Mango.Services.AuthAPI.Controllers
         private const string AdminRole = "ADMIN";
         private readonly ResponseDto _responseDto; // in a shared library
 
-        public AuthAPIController(UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager, IJwtTokenGenerator jwtTokenGenerator)
+        private readonly IMessageBus _messageBus;
+
+        private readonly IConfiguration _configuration;
+
+        public AuthAPIController(UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager, IJwtTokenGenerator jwtTokenGenerator, IMessageBus messageBus, IConfiguration configuration)
         {
             _userManager = userManager;
             _roleManager = roleManager;
             _jwtTokenGenerator = jwtTokenGenerator;
+            _messageBus = messageBus;
             _responseDto = new ResponseDto();
+            _configuration = configuration;
         }
 
         [HttpPost("register")]
@@ -74,9 +81,9 @@ namespace Mango.Services.AuthAPI.Controllers
 
             await _userManager.AddToRoleAsync(user, roleToAssign);
 
-            //var queueName = _configuration.GetValue<string>("TopicAndQueueNames:RegisterUserQueue")
-            //     ?? throw new InvalidOperationException("TopicAndQueueNames:RegisterUserQueue is not configured"); ;
-            //await _messageBus.PublishMessage(queueName, user.Email);
+            var queueName = _configuration.GetValue<string>("TopicAndQueueNames:RegisterUserQueue")
+                 ?? throw new InvalidOperationException("TopicAndQueueNames:RegisterUserQueue is not configured");
+            await _messageBus.PublishMessage(queueName, user.Email);
 
             return Ok(_responseDto);
         }

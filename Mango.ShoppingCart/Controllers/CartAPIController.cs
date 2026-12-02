@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Mango.MessageBus;
 using Mango.Services.Shared.Models;
 using Mango.ShoppingCart.Models;
 using Mango.ShoppingCart.Models.Dto;
@@ -20,14 +21,20 @@ namespace Mango.ShoppingCart.Controllers
         private IProductService _productService;
         private ICouponService _couponService;
 
+        private readonly IMessageBus _messageBus;
 
-        public CartAPIController(ApplicationDbContext db, IMapper mapper, IProductService productService, ICouponService couponService)
+        private IConfiguration _configuration;
+
+
+        public CartAPIController(ApplicationDbContext db, IMapper mapper, IProductService productService, ICouponService couponService, IMessageBus messageBus, IConfiguration configuration)
         {
             _db = db;
-            _response = new ResponseDto(); ;
+            _response = new ResponseDto();
             _mapper = mapper;
             _productService = productService;
             _couponService = couponService;
+            _messageBus = messageBus;
+            _configuration = configuration;
         }
 
         [HttpGet("GetCart/{userId}", Name = "GetCart")]
@@ -201,6 +208,23 @@ namespace Mango.ShoppingCart.Controllers
                 }
 
                 _response.Result = cartDto;
+            }
+            catch (Exception ex)
+            {
+                _response.IsSuccess = false;
+                _response.ErrorMessage = ex.Message;
+            }
+            if (!_response.IsSuccess) return BadRequest(_response);
+            return Ok(_response);
+        }
+
+        [HttpPost("EmailCartRequest", Name = "EmailCartRequest")]
+        public async Task<ActionResult<ResponseDto>> EmailCartRequest([FromBody] CartDto cartDto)
+        {
+            try
+            {
+                await _messageBus.PublishMessage(_configuration.GetValue<string>("TopicAndQueueNames:EmailShoppingCartQueue"), cartDto);
+                _response.Result = true;
             }
             catch (Exception ex)
             {

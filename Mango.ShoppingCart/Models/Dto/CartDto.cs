@@ -4,8 +4,8 @@
     {
         public CartHeaderDto? CartHeader { get; set; }
         public IEnumerable<CartDetailsDto>? CartDetails { get; set; }
-        //public string? Name { get; set; }
-        //public string? Phone { get; set; }
-        //public string? Email { get; set; }
+        public string? Name { get; set; }
+        public string? Phone { get; set; }
+        public string? Email { get; set; }
     }
 }
