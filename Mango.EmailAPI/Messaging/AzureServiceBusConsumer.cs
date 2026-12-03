@@ -37,16 +37,16 @@ namespace Mango.EmailAPI.Messaging
             emailCartQueue = _configuration.GetValue<string>("TopicAndQueueNames:EmailShoppingCartQueue")
                 ?? throw new InvalidOperationException("Missing configuration value: EmailShoppingCartQueue");
 
-            //orderCreatedTopic = _configuration.GetValue<string>("TopicAndQueueNames:OrderCreatedTopic")
-            //?? throw new InvalidOperationException("Missing configuration value: OrderCreatedTopic");
-            //orderCreatedEmailSubscription = _configuration.GetValue<string>("TopicAndQueueNames:OrderCreatedEmailSubscription")
-            //    ?? throw new InvalidOperationException("Missing configuration value: OrderCreatedEmailSubscription");
+            orderCreatedTopic = _configuration.GetValue<string>("TopicAndQueueNames:OrderCreatedTopic")
+            ?? throw new InvalidOperationException("Missing configuration value: OrderCreatedTopic");
+            orderCreatedEmailSubscription = _configuration.GetValue<string>("TopicAndQueueNames:OrderCreatedEmailSubscription")
+                ?? throw new InvalidOperationException("Missing configuration value: OrderCreatedEmailSubscription");
 
             var client = new ServiceBusClient(serviceBusConnectionString);
-            //_orderCreatedProcessor = client.CreateProcessor(orderCreatedTopic, orderCreatedEmailSubscription, new ServiceBusProcessorOptions
-            //{
-            //    AutoCompleteMessages = false
-            //});
+            _orderCreatedProcessor = client.CreateProcessor(orderCreatedTopic, orderCreatedEmailSubscription, new ServiceBusProcessorOptions
+            {
+                AutoCompleteMessages = false
+            });
 
 
             _emailCartProcessor = client.CreateProcessor(emailCartQueue, new ServiceBusProcessorOptions
@@ -72,9 +72,9 @@ namespace Mango.EmailAPI.Messaging
             await _registerUserProcessor.StartProcessingAsync(cancellationToken);
 
 
-            //_orderCreatedProcessor.ProcessMessageAsync += OnOrderCreatedRequestReceived;
-            //_orderCreatedProcessor.ProcessErrorAsync += ErrorHandler;
-            //await _orderCreatedProcessor.StartProcessingAsync(cancellationToken);
+            _orderCreatedProcessor.ProcessMessageAsync += OnOrderCreatedRequestReceived;
+            _orderCreatedProcessor.ProcessErrorAsync += ErrorHandler;
+            await _orderCreatedProcessor.StartProcessingAsync(cancellationToken);
         }
 
         private async Task OnOrderCreatedRequestReceived(ProcessMessageEventArgs args)
