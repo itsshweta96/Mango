@@ -2,6 +2,9 @@
   <Folder Name="/FrontEnd/">
     <Project Path="Mango.Web/Mango.Web.csproj" Id="3346ef10-4dcd-474c-b99e-a885d61ac1c6" />
   </Folder>
+  <Folder Name="/Gateway/">
+    <Project Path="Mango.GatewaySolution/Mango.GatewaySolution.csproj" Id="ce013090-9693-498d-97c0-842989e431f5" />
+  </Folder>
   <Folder Name="/Integration/">
     <Project Path="Mango.MessageBus/Mango.MessageBus.csproj" Id="a6194e4a-4119-4d33-9a19-de5b6eabce24" />
   </Folder>

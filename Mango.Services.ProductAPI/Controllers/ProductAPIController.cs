@@ -70,7 +70,7 @@ namespace Mango.Services.ProductAPI.Controllers
         // POST: api/Product
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
-        //[Authorize(Roles = "ADMIN")]
+        [Authorize(Roles = "ADMIN")]
         [Consumes("multipart/form-data")] //show browse button next to all fields
         public async Task<ActionResult<Product>> CreateProduct([FromForm] ProductDto productDto) //not from body
         {
@@ -105,7 +105,7 @@ namespace Mango.Services.ProductAPI.Controllers
         // PUT: api/Product/5
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPut]
-        //[Authorize(Roles = "ADMIN")]
+        [Authorize(Roles = "ADMIN")]
         [Consumes("multipart/form-data")]
         public async Task<IActionResult> UpdateProduct([FromForm] ProductDto productDto)
         {
@@ -144,7 +144,7 @@ namespace Mango.Services.ProductAPI.Controllers
 
         // DELETE: api/Product/5
         [HttpDelete("{id:int}")]
-        //[Authorize(Roles = "ADMIN")]
+        [Authorize(Roles = "ADMIN")]
         public async Task<IActionResult> DeleteProduct(int id)
         {
             try
